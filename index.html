@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngọc Út – Hải Sản Gành Hào</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ocean: #1A6B8A;
+    --ocean-light: #2A8BAF;
+    --amber: #E8A020;
+    --amber-light: #F5C842;
+    --sand: #FDF6EC;
+    --coral: #D94F3D;
+    --dark: #1C2B35;
+    --mid: #4A6572;
+    --light-text: #8AA5B0;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--sand); color: var(--dark); overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    border-bottom: 1px solid rgba(26,107,138,0.12);
+    padding: 12px 24px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; }
+  .nav-logo {
+    width: 44px; height: 44px; border-radius: 10px;
+    overflow: hidden; flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .nav-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .nav-name { font-size: 14px; font-weight: 700; color: var(--dark); line-height: 1.2; }
+  .nav-name span { font-size: 11px; font-weight: 400; color: var(--mid); display: block; }
+  .nav-cta {
+    background: var(--coral); color: white; border: none; border-radius: 20px;
+    padding: 8px 18px; font-size: 13px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #E8F6FB 0%, #FDF6EC 55%, #FFF8E8 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 100px 24px 60px;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(26,107,138,0.1); border: 1px solid rgba(26,107,138,0.2);
+    color: var(--ocean); border-radius: 20px;
+    padding: 6px 16px; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(40px, 10vw, 76px); font-weight: 900; line-height: 1.05;
+    color: var(--dark); margin-bottom: 8px;
+  }
+  .hero-title .accent { color: var(--coral); }
+  .hero-title .brand { color: var(--ocean); }
+  .hero-sub {
+    font-size: clamp(15px, 3vw, 18px); color: var(--mid);
+    margin-bottom: 32px; max-width: 480px; line-height: 1.6;
+  }
+  .hero-sub em { font-style: normal; color: var(--ocean); font-weight: 600; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 48px; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--coral), #C43A28); color: white;
+    border: none; border-radius: 32px; padding: 16px 32px; font-size: 16px;
+    font-weight: 700; cursor: pointer; text-decoration: none;
+    box-shadow: 0 8px 24px rgba(217,79,61,0.35);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary {
+    background: white; color: var(--ocean); border: 2px solid var(--ocean);
+    border-radius: 32px; padding: 14px 28px; font-size: 15px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .hero-trust { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }
+  .trust-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .trust-num { font-family: Georgia, serif; font-size: 28px; font-weight: 900; color: var(--dark); }
+  .trust-num span { color: var(--coral); }
+  .trust-label { font-size: 12px; color: var(--light-text); font-weight: 500; }
+
+  /* SECTIONS */
+  section { padding: 72px 24px; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .section-tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--ocean); margin-bottom: 10px; }
+  .section-title { font-family: Georgia, serif; font-size: clamp(26px, 6vw, 42px); font-weight: 900; color: var(--dark); line-height: 1.15; margin-bottom: 16px; }
+  .section-desc { font-size: 16px; color: var(--mid); line-height: 1.7; max-width: 560px; }
+
+  /* PRODUCTS */
+  .products { background: white; }
+  .products-header { text-align: center; margin-bottom: 48px; }
+  .products-header .section-desc { margin: 0 auto; }
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .product-card {
+    background: var(--sand); border-radius: 20px; padding: 28px 20px;
+    border: 1px solid rgba(26,107,138,0.08);
+  }
+  .product-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+  .product-name { font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .product-items { list-style: none; padding: 0; }
+  .product-items li { font-size: 13.5px; color: var(--mid); padding: 3px 0; display: flex; align-items: center; gap: 6px; }
+  .product-items li::before { content: '·'; color: var(--ocean); font-size: 18px; }
+
+  /* WHY */
+  .why { background: linear-gradient(135deg, #1A6B8A 0%, #0F4A66 100%); color: white; }
+  .why-inner { display: flex; flex-direction: column; gap: 48px; }
+  .why .section-tag { color: var(--amber-light); }
+  .why .section-title { color: white; }
+  .why .section-desc { color: rgba(255,255,255,0.75); max-width: 100%; }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+  .why-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 28px 20px; }
+  .why-num { font-family: Georgia, serif; font-size: 42px; font-weight: 900; color: var(--amber-light); line-height: 1; margin-bottom: 10px; }
+  .why-title { font-size: 16px; font-weight: 700; color: white; margin-bottom: 8px; }
+  .why-text { font-size: 13.5px; color: rgba(255,255,255,0.7); line-height: 1.65; }
+
+  /* REVIEWS */
+  .testimonials { background: var(--sand); }
+  .testimonials-header { text-align: center; margin-bottom: 48px; }
+  .testimonials-header .section-desc { margin: 0 auto; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+  .review-card { background: white; border-radius: 20px; padding: 28px 20px; border: 1px solid rgba(0,0,0,0.06); }
+  .review-stars { font-size: 16px; margin-bottom: 14px; }
+  .review-text { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 10px; }
+  .author-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #2A8BAF, #E8A020); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: white; flex-shrink: 0; }
+  .author-name { font-size: 13px; font-weight: 700; color: var(--dark); }
+  .author-loc { font-size: 11px; color: var(--light-text); }
+
+  /* CTA */
+  .cta-section { background: linear-gradient(135deg, #FDF0DC 0%, #E8F4F8 100%); text-align: center; padding: 80px 24px; }
+  .cta-warning { display: inline-flex; align-items: center; gap: 8px; background: rgba(232,160,32,0.15); border: 1px solid rgba(232,160,32,0.3); color: #B8760A; border-radius: 20px; padding: 8px 18px; font-size: 13px; font-weight: 600; margin-bottom: 28px; }
+  .cta-title { font-family: Georgia, serif; font-size: clamp(28px, 7vw, 50px); font-weight: 900; color: var(--dark); line-height: 1.1; margin-bottom: 16px; }
+  .cta-title .coral { color: var(--coral); }
+  .cta-desc { font-size: 16px; color: var(--mid); max-width: 480px; margin: 0 auto 36px; line-height: 1.65; }
+  .cta-phone { display: inline-flex; align-items: center; gap: 10px; font-size: clamp(22px, 5vw, 32px); font-weight: 900; color: var(--ocean); margin-bottom: 28px; text-decoration: none; }
+  .cta-phone .phone-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--ocean); color: white; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+
+  /* FOOTER */
+  footer { background: var(--dark); padding: 40px 24px 28px; text-align: center; }
+  .footer-brand { font-family: Georgia, serif; font-size: 22px; font-weight: 900; color: white; margin-bottom: 6px; }
+  .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.45); margin-bottom: 20px; }
+  .footer-info { font-size: 13px; line-height: 1.9; color: rgba(255,255,255,0.55); }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 20px 0; }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,0.3); }
+
+  /* FLOAT CTA */
+  .float-cta {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 90;
+    background: linear-gradient(135deg, var(--coral), #C43A28); color: white;
+    border: none; border-radius: 32px; padding: 14px 28px; font-size: 15px; font-weight: 700;
+    box-shadow: 0 8px 28px rgba(217,79,61,0.5); cursor: pointer; text-decoration: none;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    transition: opacity 0.3s;
+  }
+
+  /* ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    nav { padding: 10px 16px; }
+    section { padding: 56px 16px; }
+    .hero { padding: 88px 16px 48px; }
+    .float-cta { bottom: 14px; padding: 12px 20px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCABQAFADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAwQAAQIF/8QANxAAAQMCBAMFBQYHAAAAAAAAAQACEQMEEiExUSJBcRMyYXKBBRQjJPA0QpGSodEVM1NjscHx/8QAGQEAAgMBAAAAAAAAAAAAAAAAAAQCAwUB/8QAIxEAAgEEAgEFAQAAAAAAAAAAAAECAxEhMRJRQQQTFCJhMv/aAAwDAQACEQMRAD8ANauPulOIAw6IuJ26Da/ZaflRQsqbfJmglg0C7dXJWQg1bllKY4iNc4ARGM5u0SMmoq7GJP0FJP0Fz/4jOQ15BrZUb7QIjHh9Wls+qY+LVsVe/A6OIjl+iuZOqDSrsqxEgnQHn03RJS0oyi7SLU1JXRqTuqfx0ntcAWkZgqKnHhd0XYN8kDQtbfZmdEVDth8tT8oRCQ1pceWa5L+mTWhe6uezGBpgxJOw/dc5xLsy2Z0bsPFXUqGo8Se8cRn62R7J0vujEfAJjbRbFGmqcP0zak+cgNIUmUS97w+pJa2mDp4nZBDnADN0bHRW3JOPpOrWNo2mAXQ/KY0KueCtZFmPw6Tu5mnqF1rWv2jcLnS4CZ3G6Xv6D21hWwg02MbiII2zCXtqgp1xBkNdqdjkl61NVIfpbTk4SOuqd3D0UVO7p6LJjtD7A24+Xp+UKrkkW9Q+BWqP8in5QpVaH03NPMI1Il4OOAXuDdJGQ9Eex7t3nn2B9cwlpIAEQ+kYJ9USlVdQqtrUg0gyME6g6grdvdYMq1nkH6pm6APs60xDk859VMdgeIuuGf28A/CUO5rm5eMLAxjW4WNHIKV7s5ayC+0WtF0CGgfCZ/hCbPaP8seuSMy4oVmMdcio2qwBoLRLakaLNq01a4nMOOI9P+qty4xu/B215Y8nX5qj3XdFFTjwu6FYcdo0/AOllSZ5Qt6rLBwN6BaCHskIXtu5lTt6I4vvDdJsIOdKJPeYf9LtkTqla9hTqnEOF24TdD1PBcZaF6tFTytnNJpuecQcwbDOPxUbgB4Q52wOSaNjcNGFrwR4hXTsq+jqgaOcBOfJp2vcW9ifQuWuc+HDi5MA0XUtaPZMJdm92pUoWrKIkCXblGSNf1DqfVaGaVFQy9lrLjkehVyqdmD0S0dl5dFo7MzMBoMxK3AkRoW/rEpRl3QwNis3IbrQuKLoisOmJXJWw0Q3pjOAYy06zkBzUDJaZ+7sM9JhL+8Upnt2jo/VRteiMhVb+dc+ttBnsYDYLozIAIkcjutmn4AAiRGfKdUqa1NpB7UAjQh8KveKefxRnrx6oTj0Fn2MlrWtcTJIBERzEfuoWAdoHGMMZpcV6P8AUb+ZWbinn8VuevEuY6DPYd9MAkSAImY8EN7YYSOcjNBNxS51mx5slptSiWYW1g50HhmclKybwgyts//Z" alt="Logo Ngọc Út"></div>
+    <div class="nav-name">
+      Ngọc Út
+      <span>Hải sản Gành Hào</span>
+    </div>
+  </div>
+  <a href="tel:0939024202" class="nav-cta">📞 Gọi ngay</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">🦐 Hàng nhà làm · Chuẩn vị miền Tây</div>
+  <h1 class="hero-title">
+    <span class="brand">Ngọc Út</span><br>
+    <span class="accent">Hải Sản Gành Hào</span>
+  </h1>
+  <p class="hero-sub">
+    Hải sản khô <em>sạch, thật, đúng vị</em> — thẳng từ Gành Hào đến bàn ăn của bạn. Không qua trung gian, không chất bảo quản.
+  </p>
+  <div class="hero-actions">
+    <a href="https://zalo.me/0939024202" class="btn-primary">💬 Nhắn Zalo đặt hàng</a>
+    <a href="#products" class="btn-secondary">🐟 Xem sản phẩm</a>
+  </div>
+  <div class="hero-trust">
+    <div class="trust-item">
+      <div class="trust-num">5,1K<span>+</span></div>
+      <div class="trust-label">Lượt thích</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">100<span>%</span></div>
+      <div class="trust-label">Hàng nhà làm</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">0</div>
+      <div class="trust-label">Chất bảo quản</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="products-header fade-up">
+      <div class="section-tag">🐠 Thực đơn hải sản</div>
+      <h2 class="section-title">Ăn Là Ghiền</h2>
+      <p class="section-desc">Hơn chục loại hải sản khô đặc sản — nướng, chiên, hay lai rai đều tuyệt.</p>
+    </div>
+    <div class="product-grid">
+      <div class="product-card fade-up">
+        <span class="product-icon">🐡</span>
+        <div class="product-name">Cá Khô Đặc Sản</div>
+        <ul class="product-items">
+          <li>Cá đù bông – nướng thơm nức</li>
+          <li>Cá lưỡi trâu – thịt dày, béo ngậy</li>
+          <li>Cá bóng – lai rai số một</li>
+          <li>Cá ngát – chiên lên hết cơm</li>
+        </ul>
+      </div>
+      <div class="product-card fade-up">
+        <span class="product-icon">🦐</span>
+        <div class="product-name">Tôm &amp; Mực Khô</div>
+        <ul class="product-items">
+          <li>Tôm tích khô – đặc sản Gành Hào</li>
+          <li>Mực khô – nướng mỡ hành tuyệt cú</li>
+          <li>Tôm khô loại 1 – nêm nếm, kho</li>
+        </ul>
+      </div>
+      <div class="product-card fade-up">
+        <span class="product-icon">🐟</span>
+        <div class="product-name">Khô Đồng – Khô Biển</div>
+        <ul class="product-items">
+          <li>Cá sặc bổi – khô chuẩn Bạc Liêu</li>
+          <li>Khô cá kèo – chiên giòn đúng điệu</li>
+          <li>Cá lóc khô – kho tiêu cực ngon</li>
+        </ul>
+      </div>
+      <div class="product-card fade-up">
+        <span class="product-icon">🎁</span>
+        <div class="product-name">Quà Tặng &amp; Order</div>
+        <ul class="product-items">
+          <li>Combo gift set Tết – sang trọng</li>
+          <li>Đóng hộp theo yêu cầu</li>
+          <li>Ship toàn quốc – lấy nhanh</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="fade-up">
+        <div class="section-tag">✨ Tại sao chọn Ngọc Út</div>
+        <h2 class="section-title">Khách Mua Lần Đầu<br>Về Là Mua Thêm</h2>
+        <p class="section-desc">Không phải lời hứa — đây là lý do hơn 5.000 khách hàng tin tưởng từ năm này sang năm khác.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card fade-up">
+          <div class="why-num">01</div>
+          <div class="why-title">Hàng Nhà Làm</div>
+          <p class="why-text">Trực tiếp đánh bắt &amp; chế biến tại Gành Hào. Không qua trung gian, không lo hàng giả.</p>
+        </div>
+        <div class="why-card fade-up">
+          <div class="why-num">02</div>
+          <div class="why-title">Sạch 100%</div>
+          <p class="why-text">Không dùng chất bảo quản, không hóa chất. Khô tự nhiên bằng nắng gió biển Gành Hào.</p>
+        </div>
+        <div class="why-card fade-up">
+          <div class="why-num">03</div>
+          <div class="why-title">Giá Tận Gốc</div>
+          <p class="why-text">Mua trực tiếp từ chủ – giá rẻ hơn chợ, chất lượng hơn siêu thị. Ăn ngon mà không lo túi tiền.</p>
+        </div>
+        <div class="why-card fade-up">
+          <div class="why-num">04</div>
+          <div class="why-title">Ship Toàn Quốc</div>
+          <p class="why-text">Order qua Zalo, chốt đơn lẹ. Đóng gói chắc chắn, hàng đến tay nguyên vẹn thơm ngon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonials-header fade-up">
+      <div class="section-tag">💬 Khách hàng nói gì</div>
+      <h2 class="section-title">Ăn Là Biết Ngay</h2>
+      <p class="section-desc">Ngàn lời khen từ khách hàng khắp cả nước — vì vị ngon không cần quảng cáo.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-up">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Mua thử bịch khô cá đù về nướng, cả nhà mê luôn. Tuần sau order thêm 3 ký nữa. Chuẩn vị miền Tây không lẫn đâu được!"</p>
+        <div class="review-author">
+          <div class="author-avatar">M</div>
+          <div>
+            <div class="author-name">Chị Minh Thư</div>
+            <div class="author-loc">📍 TP. Hồ Chí Minh</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Khô cá kèo chiên lên giòn tan, ngon hơn ngoài chợ gấp mấy lần. Hàng sạch, không có mùi lạ. Thành khách quen rồi!"</p>
+        <div class="review-author">
+          <div class="author-avatar">T</div>
+          <div>
+            <div class="author-name">Anh Tuấn Anh</div>
+            <div class="author-loc">📍 Cần Thơ</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Mua làm quà biếu Tết, ai cũng khen hàng đẹp sang mà giá lại hợp lý. Combo gift set đóng gói chỉn chu lắm, nhìn là muốn mua thêm."</p>
+        <div class="review-author">
+          <div class="author-avatar">H</div>
+          <div>
+            <div class="author-name">Chị Hồng Nhung</div>
+            <div class="author-loc">📍 Hà Nội</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="order">
+  <div class="container">
+    <div class="cta-warning fade-up">⚠️ Cảnh báo nhẹ: mua ít là thiếu đó nghen!</div>
+    <h2 class="cta-title fade-up">Chốt Đơn Lẹ<br><span class="coral">Để Lâu Là Hết!</span></h2>
+    <p class="cta-desc fade-up">Nhắn Zalo ngay hôm nay — hàng tươi ngon, ship nhanh, giá tận gốc. Mua nhiều giảm thêm!</p>
+    <div class="fade-up">
+      <a href="tel:0939024202" class="cta-phone">
+        <div class="phone-icon">📞</div>
+        0939.02.42.02
+      </a>
+    </div>
+    <div class="hero-actions fade-up">
+      <a href="https://zalo.me/0939024202" class="btn-primary">💬 Nhắn Zalo đặt hàng ngay</a>
+      <a href="tel:0939024202" class="btn-secondary">📞 Gọi điện trực tiếp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Ngọc Út – Hải Sản Gành Hào</div>
+  <div class="footer-tagline">"Mang hương vị biển cả đến buổi tiệc của bạn"</div>
+  <div class="footer-info">
+    📍 Ấp 2, xã Gành Hào, tỉnh Cà Mau<br>
+    📞 0939 02 4202 (Zalo / Messenger / Gọi trực tiếp)<br>
+    🔵 Facebook: Ngọc Út – hải sản Gành Hào
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-copy">© 2026 Ngọc Út Hải Sản Gành Hào · Thiết kế bởi Hải Đăng</div>
+</footer>
+
+<!-- FLOATING CTA -->
+<a href="https://zalo.me/0939024202" class="float-cta" id="floatBtn">💬 Đặt hàng qua Zalo</a>
+
+<script>
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry, i) {
+      if (entry.isIntersecting) {
+        setTimeout(function() { entry.target.classList.add('visible'); }, i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(function(el) { observer.observe(el); });
+
+  var ctaSection = document.getElementById('order');
+  var floatBtn = document.getElementById('floatBtn');
+  var ctaObs = new IntersectionObserver(function(entries) {
+    floatBtn.style.opacity = entries[0].isIntersecting ? '0' : '1';
+    floatBtn.style.pointerEvents = entries[0].isIntersecting ? 'none' : 'auto';
+  }, { threshold: 0.3 });
+  ctaObs.observe(ctaSection);
+</script>
+</body>
+</html>
