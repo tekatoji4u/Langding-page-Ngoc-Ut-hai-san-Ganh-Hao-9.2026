@@ -180,11 +180,19 @@
 <meta name="theme-color" content="#fdf6ec">
 <style id="ngocut-season-css">
 [hidden]{display:none!important}
-.season-controls{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
-.season-controls button{border:1px solid #b7ced5;background:#fff;color:#1a5266;border-radius:999px;padding:8px 12px;min-height:38px;font:600 13px/1.2 inherit;font-family:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
-.season-controls button:focus-visible{outline:3px solid #e8a020;outline-offset:2px}
-.season-controls button[aria-pressed=true]{background:var(--ocean);color:#fff;border-color:var(--ocean)}
-.season-controls button[data-season="tet"][aria-pressed=true]{background:#ffda80;color:#70232c;border-color:#e8b450}
+nav{gap:9px;justify-content:flex-start}
+.nav-brand{margin-right:auto;min-width:0}
+.nav-name{min-width:0}
+.nav-cta{flex:none;white-space:nowrap}
+.season-picker{position:relative;flex:none}
+.season-trigger{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid #d8e4e5;border-radius:10px;background:#fff;color:var(--ocean);cursor:pointer}
+.season-trigger:hover,.season-trigger[aria-expanded=true]{background:var(--sand);border-color:var(--ocean)}
+.season-trigger:focus-visible,.season-controls button:focus-visible{outline:3px solid #e8a020;outline-offset:2px}
+.season-controls{position:absolute;right:0;top:calc(100% + 10px);width:188px;display:flex;flex-direction:column;gap:4px;padding:7px;border:1px solid #e0e7e7;border-radius:14px;background:#fff;box-shadow:0 10px 35px #1c2b3526;z-index:110}
+.season-menu-title{padding:5px 9px;font-size:11px;font-weight:700;color:var(--mid)}
+.season-controls button{width:100%;text-align:left;border:1px solid transparent;background:#fff;color:var(--dark);border-radius:8px;padding:9px 10px;min-height:36px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.season-controls button:hover{background:var(--sand)}
+.season-controls button[aria-pressed=true]{background:var(--sand);color:var(--ocean);border-color:var(--ocean)}
 .hero{position:relative;isolation:isolate}
 .hero>*:not(#season-snow){position:relative;z-index:1}
 .hd-season-banner{width:min(100%,760px);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 24px;margin:0 auto 28px;border:1px solid #ffffff55;border-radius:24px;text-align:left;background:#ffffff13;color:white;overflow:hidden}
@@ -211,7 +219,8 @@ html[data-season] .cta-section{background:linear-gradient(135deg,var(--sand),#ff
 html[data-season] .product-card{border-color:color-mix(in srgb,var(--ocean) 18%,transparent)}
 html[data-season] footer{background:var(--dark)}
 .footer-copy{color:#ffffffb0}
-@media(max-width:720px){nav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 14px}.season-controls{grid-column:1/-1;grid-row:2}.season-controls button{padding:7px 10px;min-height:36px}.hero{padding-top:146px}.nav-cta{padding:8px 12px}.hd-season-banner{padding:14px 15px;gap:9px}}
+@media(max-width:720px){nav{gap:7px;padding:10px 14px}.hero{padding-top:94px}.nav-cta{padding:8px 12px}.hd-season-banner{padding:14px 15px;gap:9px}} 
+@media(max-width:360px){nav{padding:8px 10px;gap:6px}.nav-brand{gap:6px}.nav-logo{width:36px;height:36px}.nav-name{font-size:13px}.nav-name span{font-size:10px}.nav-cta{padding:8px 9px;font-size:12px}.season-trigger{width:34px;height:34px}}
 @media(max-width:420px){.hd-season-banner{flex-direction:column;align-items:flex-start}.hd-season-art{width:100%;max-width:250px;align-self:center}.hd-season-copy>span:last-child{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#season-snow span{animation:none;top:var(--still)}.fade-up{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
@@ -229,7 +238,7 @@ html[data-season] footer{background:var(--dark)}
     </div>
   </div>
   <a href="tel:0939024202" class="nav-cta">📞 Gọi ngay</a>
-<div class="season-controls" role="group" aria-label="Giao diện lễ hội"><button type="button" data-season="noel" aria-pressed="false">🎄 Noel</button><button type="button" data-season="tet" aria-pressed="false">🧧 Tết 2027</button><button type="button" id="season-auto" aria-pressed="false">Tự động</button><button type="button" id="season-reset" hidden aria-label="Trở về giao diện gốc" title="Trở về giao diện gốc">×</button></div>
+<div class="season-picker"><button type="button" id="season-trigger" class="season-trigger" aria-label="Đổi giao diện" aria-expanded="false" aria-controls="season-options" title="Đổi giao diện"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 1.1-2.5 1.5 1.5 0 0 1 1.1-2.5H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10Z"/><path d="M7.5 12h.01M10 7.5h.01M15 7.5h.01M18 11h.01" stroke-width="3"/></svg></button><div id="season-options" class="season-controls" role="group" aria-label="Giao diện lễ hội" hidden><div class="season-menu-title">Giao diện</div><button type="button" data-season="noel" aria-pressed="false">🎄 Noel</button><button type="button" data-season="tet" aria-pressed="false">🧧 Tết 2027</button><button type="button" id="season-auto" aria-pressed="false">◷ Tự động</button><button type="button" id="season-reset" aria-pressed="false">Giao diện gốc</button></div></div>
 </nav>
 
 <!-- HERO -->
@@ -482,8 +491,13 @@ function read(){try{const v=JSON.parse(localStorage.getItem(key)||'null');return
 function save(v){choice=v;try{if(v==='auto')localStorage.removeItem(key);else localStorage.setItem(key,JSON.stringify({period:period(),value:v}))}catch(e){}}
 function resize(){snow.style.setProperty('--fall',(hero.offsetHeight+30)+'px')}
 function flakes(){if(snow.childElementCount)return;const f=document.createDocumentFragment();for(let i=0;i<(innerWidth<760?24:42);i++){const n=document.createElement('span');for(const [k,v] of Object.entries({'--x':((i*37+11)%100)+'%','--size':(2+i%4)+'px','--duration':(8+i%9)+'s','--delay':(-((i*2.7)%16))+'s','--drift':((i%2?-1:1)*(12+i%7*8))+'px','--still':((i*23+9)%100)+'%'}))n.style.setProperty(k,v);f.appendChild(n)}snow.appendChild(f)}
-function apply(){const k=choice==='auto'?period():choice;if(k==='noel'||k==='tet')root.dataset.season=k;else delete root.dataset.season;noel.hidden=k!=='noel';tet.hidden=k!=='tet';snow.hidden=k!=='noel';reset.hidden=k==='original';buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.season===k)));auto.setAttribute('aria-pressed',String(choice==='auto'));meta.content=k==='noel'?'#124735':k==='tet'?'#a12b39':'#fdf6ec';if(k==='noel'){flakes();resize()}else snow.replaceChildren()}
-buttons.forEach(b=>b.addEventListener('click',()=>{save(root.dataset.season===b.dataset.season?'original':b.dataset.season);apply()}));auto.addEventListener('click',()=>{save('auto');apply()});reset.addEventListener('click',()=>{save('original');apply();buttons[0].focus()});
+function apply(){const k=choice==='auto'?period():choice;if(k==='noel'||k==='tet')root.dataset.season=k;else delete root.dataset.season;noel.hidden=k!=='noel';tet.hidden=k!=='tet';snow.hidden=k!=='noel';reset.setAttribute('aria-pressed',String(k==='original'));buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.season===k)));auto.setAttribute('aria-pressed',String(choice==='auto'));meta.content=k==='noel'?'#124735':k==='tet'?'#a12b39':'#fdf6ec';if(k==='noel'){flakes();resize()}else snow.replaceChildren()}
+const trigger=document.getElementById('season-trigger'), panel=document.getElementById('season-options'), picker=trigger.closest('.season-picker');
+function togglePanel(open,focus=false){panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(focus)trigger.focus()}
+trigger.addEventListener('click',()=>togglePanel(panel.hidden));
+document.addEventListener('click',e=>{if(!picker.contains(e.target))togglePanel(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();togglePanel(false,true)}});
+buttons.forEach(b=>b.addEventListener('click',()=>{save(b.dataset.season);apply();togglePanel(false,true)}));auto.addEventListener('click',()=>{save('auto');apply();togglePanel(false,true)});reset.addEventListener('click',()=>{save('original');apply();togglePanel(false,true)});
 function check(){const p=period();if(last!==p){last=p;choice=read();apply()}}
 choice=read();apply();setInterval(check,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});if('ResizeObserver' in window)new ResizeObserver(resize).observe(hero);else addEventListener('resize',resize,{passive:true});
 })();
