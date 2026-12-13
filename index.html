@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Ngọc Út – Hải Sản Gành Hào</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -225,6 +225,75 @@ html[data-season] footer{background:var(--dark)}
 @media(prefers-reduced-motion:reduce){#season-snow span{animation:none;top:var(--still)}.fade-up{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 <script>(function(){var p=Date.now()<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet',k=p;try{var v=JSON.parse(localStorage.getItem('ngocuthsgh-page.festive.choice.2027')||'null');if(v&&v.period===p)k=v.value;}catch(e){}if(k==='noel'||k==='tet')document.documentElement.dataset.season=k;})();</script>
+<style id="ngocut-responsive-css">
+/* Fluid layout, independent of device model or user agent. */
+:root{--page-gutter:clamp(16px,4vw,40px);--section-space:clamp(44px,6.5vw,88px);--nav-height:69px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(var(--nav-height) + 12px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+img,svg{max-width:100%}
+nav{position:sticky;top:0;width:100%;min-width:0;gap:clamp(7px,1.3vw,16px);padding:10px max(var(--page-gutter),env(safe-area-inset-right,0px)) 10px max(var(--page-gutter),env(safe-area-inset-left,0px));padding-top:calc(10px + var(--safe-top));background:rgba(255,255,255,.97)}
+.nav-brand{flex:1 1 auto;min-width:0;gap:clamp(7px,1.2vw,12px)}
+.nav-name{font-size:clamp(14px,1.6vw,17px);line-height:1.2;min-width:0}
+.nav-name span{font-size:clamp(11px,1.2vw,13px);line-height:1.25}
+.nav-logo{width:clamp(38px,4vw,48px);height:clamp(38px,4vw,48px)}
+.nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px clamp(11px,1.6vw,18px)}
+.season-trigger{width:36px;height:36px;position:relative}
+.season-trigger::before{content:"";position:absolute;inset:-4px}
+.season-controls{width:min(208px,calc(100vw - 32px));max-height:calc(100vh - var(--nav-height) - 18px - var(--safe-bottom));max-height:calc(100dvh - var(--nav-height) - 18px - var(--safe-bottom));overflow:auto;overscroll-behavior:contain}
+.season-controls button{min-height:44px}
+.hero{min-height:calc(100vh - var(--nav-height));min-height:calc(100svh - var(--nav-height));height:auto;padding:clamp(28px,5vw,68px) max(var(--page-gutter),env(safe-area-inset-right,0px)) clamp(36px,5vw,68px) max(var(--page-gutter),env(safe-area-inset-left,0px));gap:0}
+.hero>*:not(#season-snow){max-width:100%;min-width:0}
+.hero-title{font-size:clamp(34px,6.6vw,82px);line-height:1.12;overflow-wrap:normal;text-wrap:balance}
+.hero-tag{font-size:clamp(11px,1.5vw,13px);line-height:1.5;padding:7px 14px;margin-bottom:clamp(16px,2.5vw,24px);white-space:normal}
+.hero-sub{max-width:min(100%,600px);font-size:clamp(15px,1.7vw,19px);margin-bottom:clamp(20px,3vw,32px)}
+.hd-season-banner{width:min(100%,900px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(10px,2vw,24px);padding:clamp(14px,2.4vw,28px);margin-bottom:clamp(18px,3vw,34px);border-radius:clamp(16px,2.4vw,26px);align-items:center}
+.hd-season-art{width:100%;max-width:360px;justify-self:center;align-self:center;height:auto}
+.hd-season-copy{gap:6px}
+.hd-season-copy strong{font-size:clamp(23px,3.5vw,40px);text-wrap:balance}
+.hd-season-copy>span:last-child{font-size:clamp(13px,1.5vw,16px)}
+.hero-actions{width:100%;gap:clamp(10px,1.5vw,16px);margin-bottom:clamp(24px,4vw,48px);align-items:stretch}
+.btn-primary,.btn-secondary{justify-content:center;min-height:48px;max-width:100%;padding:clamp(12px,1.6vw,16px) clamp(16px,2.7vw,32px);font-size:clamp(14px,1.5vw,16px);line-height:1.4;text-align:center;white-space:normal}
+.hero-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,480px);gap:clamp(8px,2.5vw,30px);align-items:start}
+.trust-item{min-width:0;gap:4px;text-align:center}
+.trust-num{font-size:clamp(23px,3.2vw,32px);white-space:nowrap}
+.trust-label{font-size:clamp(11px,1.3vw,13px);line-height:1.4}
+section,.cta-section{padding:var(--section-space) max(var(--page-gutter),env(safe-area-inset-right,0px)) var(--section-space) max(var(--page-gutter),env(safe-area-inset-left,0px))}
+.container{width:100%;max-width:1200px;margin-inline:auto}
+.products-header,.testimonials-header{margin-bottom:clamp(24px,4vw,48px)}
+.section-title{font-size:clamp(27px,4vw,46px);text-wrap:balance}
+.section-desc,.cta-desc{font-size:clamp(15px,1.7vw,17px);line-height:1.65}
+.product-grid,.why-grid,.reviews-grid{grid-template-columns:minmax(0,1fr);gap:clamp(14px,2vw,24px)}
+.product-card,.why-card,.review-card{min-width:0;padding:clamp(18px,2.3vw,28px);border-radius:clamp(14px,2vw,20px)}
+.product-icon{font-size:clamp(28px,3vw,36px);margin-bottom:10px}
+.product-name{font-size:clamp(18px,2vw,21px)}
+.product-items li,.why-text,.review-text{font-size:clamp(14px,1.45vw,16px);line-height:1.6}
+.product-items li{align-items:baseline;gap:7px}
+.product-items li::before{flex:none}
+.why-inner{gap:clamp(26px,4vw,48px)}
+.review-author>div:last-child{min-width:0}
+.cta-title{font-size:clamp(29px,5vw,54px);text-wrap:balance}
+.cta-warning{max-width:100%;white-space:normal;line-height:1.5;justify-content:center}
+.cta-phone{max-width:100%;font-size:clamp(23px,4vw,34px);gap:8px;white-space:nowrap}
+.cta-phone .phone-icon{width:clamp(38px,5vw,48px);height:clamp(38px,5vw,48px);flex:none}
+.cta-section .hero-actions{margin-bottom:0}
+footer{padding:clamp(30px,4vw,48px) max(var(--page-gutter),env(safe-area-inset-right,0px)) calc(32px + var(--safe-bottom) + 60px) max(var(--page-gutter),env(safe-area-inset-left,0px))}
+.footer-brand{font-size:clamp(19px,2.5vw,24px);line-height:1.35}
+.footer-info{font-size:clamp(13px,1.4vw,15px)}
+.footer-copy{font-size:12px;line-height:1.6}
+.float-cta{bottom:calc(14px + var(--safe-bottom));max-width:calc(100% - 32px);width:max-content;min-height:46px;padding:12px clamp(15px,3vw,28px);font-size:clamp(13px,1.6vw,15px);line-height:1.35;white-space:normal;text-align:center;justify-content:center;transition:opacity .2s,visibility .2s}
+.float-cta.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.fade-up{opacity:1;transform:none;transition:none}
+.fade-up.visible{animation:ngocut-reveal .45s ease both}
+@keyframes ngocut-reveal{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:none}}
+a:focus-visible,button:focus-visible{outline:3px solid #e8a020;outline-offset:3px}
+@media(min-width:600px){.product-grid,.why-grid,.reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.reviews-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.product-grid,.why-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:599px){.hero{min-height:auto}.hero-title{font-size:clamp(34px,9.3vw,52px)}.hero-actions{max-width:420px;flex-direction:column;align-items:stretch}.cta-section .hero-actions{margin-inline:auto}.hero-actions>a{width:100%}.hd-season-banner{grid-template-columns:minmax(0,1fr);gap:8px;text-align:center}.hd-season-art{width:min(64%,240px);max-height:94px}.hd-season-copy{align-items:center}.hero-trust{max-width:380px}.nav-brand{gap:7px}.nav-cta{font-size:12px}.footer-copy{padding-inline:5px}}
+@media(max-width:360px){:root{--page-gutter:12px}nav{gap:6px}.nav-logo{width:36px;height:36px}.nav-name{font-size:13px}.nav-name span{font-size:10px}.nav-cta{padding:8px 9px;min-height:40px}.season-trigger{width:34px;height:34px}.hero-tag{font-size:10px;letter-spacing:.15px}.trust-label{font-size:10.5px}}
+@media(max-height:540px) and (orientation:landscape){.hero{min-height:auto;padding-block:26px}.hd-season-banner{margin-bottom:16px}.hd-season-art{max-height:115px}.hero-actions{margin-bottom:24px}.hero-trust{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.fade-up.visible{animation:none}.float-cta{transition:none}}
+</style>
 </head>
 <body>
 
@@ -464,22 +533,18 @@ html[data-season] footer{background:var(--dark)}
 <a href="https://zalo.me/0939024202" class="float-cta" id="floatBtn">💬 Đặt hàng qua Zalo</a>
 
 <script>
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry, i) {
-      if (entry.isIntersecting) {
-        setTimeout(function() { entry.target.classList.add('visible'); }, i * 80);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.fade-up').forEach(function(el) { observer.observe(el); });
-
-  var ctaSection = document.getElementById('order');
-  var floatBtn = document.getElementById('floatBtn');
-  var ctaObs = new IntersectionObserver(function(entries) {
-    floatBtn.style.opacity = entries[0].isIntersecting ? '0' : '1';
-    floatBtn.style.pointerEvents = entries[0].isIntersecting ? 'none' : 'auto';
-  }, { threshold: 0.3 });
-  ctaObs.observe(ctaSection);
+(function(){
+  const nav=document.querySelector('nav'), root=document.documentElement, floatBtn=document.getElementById('floatBtn');
+  const measure=()=>root.style.setProperty('--nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');
+  measure();if('ResizeObserver' in window)new ResizeObserver(measure).observe(nav);else window.addEventListener('resize',measure,{passive:true});
+  if(!('IntersectionObserver' in window))return;
+  const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced){const reveal=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');reveal.unobserve(entry.target)}})},{threshold:.12});document.querySelectorAll('.fade-up').forEach(el=>reveal.observe(el))}
+  const targets=[document.querySelector('#order .hero-actions'),document.querySelector('footer')].filter(Boolean);
+  const visible=new Set();
+  const ctaObs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting&&entry.intersectionRatio>0)visible.add(entry.target);else visible.delete(entry.target)});floatBtn.classList.toggle('is-hidden',visible.size>0);if(visible.size>0)floatBtn.setAttribute('tabindex','-1');else floatBtn.removeAttribute('tabindex')},{threshold:[0,.01]});
+  targets.forEach(el=>ctaObs.observe(el));
+})();
 </script>
 <script id="ngocut-season-js">
 (function(){
