@@ -176,6 +176,46 @@
     .float-cta { bottom: 14px; padding: 12px 20px; font-size: 14px; }
   }
 </style>
+<link rel="canonical" href="https://www.hd-bizflow.vn/ngocuthsgh-page">
+<meta name="theme-color" content="#fdf6ec">
+<style id="ngocut-season-css">
+[hidden]{display:none!important}
+.season-controls{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.season-controls button{border:1px solid #b7ced5;background:#fff;color:#1a5266;border-radius:999px;padding:8px 12px;min-height:38px;font:600 13px/1.2 inherit;font-family:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.season-controls button:focus-visible{outline:3px solid #e8a020;outline-offset:2px}
+.season-controls button[aria-pressed=true]{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.season-controls button[data-season="tet"][aria-pressed=true]{background:#ffda80;color:#70232c;border-color:#e8b450}
+.hero{position:relative;isolation:isolate}
+.hero>*:not(#season-snow){position:relative;z-index:1}
+.hd-season-banner{width:min(100%,760px);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 24px;margin:0 auto 28px;border:1px solid #ffffff55;border-radius:24px;text-align:left;background:#ffffff13;color:white;overflow:hidden}
+.hd-season-copy{display:flex;flex-direction:column;gap:7px;min-width:0}
+.hd-season-kicker{font-size:11px;letter-spacing:.14em;font-weight:800;color:#ffde92}
+.hd-season-copy strong{font:900 clamp(24px,4vw,38px)/1.15 Georgia,serif;color:white}
+.hd-season-copy>span:last-child{font-size:14px;line-height:1.55;color:#fff5e4}
+.hd-season-art{width:44%;max-width:310px;height:auto;flex:none}
+#season-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#season-snow span{position:absolute;left:var(--x);top:-10px;width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:.8;animation:ngocut-snow var(--duration) linear var(--delay) infinite}
+@keyframes ngocut-snow{to{transform:translate(var(--drift),var(--fall,900px))}}
+html[data-season=noel]{--ocean:#176048;--ocean-light:#27795b;--sand:#f1f7f3;--coral:#a52d40;--dark:#203b30;--mid:#3b594a;--light-text:#506f61;--amber-light:#f6d99c}
+html[data-season=tet]{--ocean:#a12b39;--ocean-light:#b63b45;--sand:#fff5e4;--coral:#a52636;--dark:#63232a;--mid:#704943;--light-text:#80604d;--amber-light:#ffdc85}
+html[data-season=noel] .hero{background:radial-gradient(ellipse at 85% 15%,#286c54,transparent 55%),linear-gradient(135deg,#0a3026,#12533e 65%,#1f6550)}
+html[data-season=tet] .hero{background:radial-gradient(ellipse at 90% 10%,#d85a43,transparent 60%),linear-gradient(135deg,#8d1d35,#b5283c 60%,#c64a32)}
+html[data-season] .hero-title,html[data-season] .hero-title .brand,html[data-season] .hero-sub,html[data-season] .trust-num{color:#fff}
+html[data-season] .hero-title .accent,html[data-season] .hero-sub em,html[data-season] .trust-num span{color:#ffdf95}
+html[data-season] .trust-label{color:#fff1db}
+html[data-season] .hero-tag{color:#fff3da;background:#ffffff15;border-color:#ffffff55}
+html[data-season] .why{background:linear-gradient(135deg,var(--ocean),var(--dark))}
+html[data-season] .btn-primary,html[data-season] .float-cta{background:var(--coral);box-shadow:0 8px 24px #0003}
+html[data-season=tet] .hero .btn-primary{background:#ffda80;color:#70232c}
+html[data-season] .cta-section{background:linear-gradient(135deg,var(--sand),#fff)}
+html[data-season] .product-card{border-color:color-mix(in srgb,var(--ocean) 18%,transparent)}
+html[data-season] footer{background:var(--dark)}
+.footer-copy{color:#ffffffb0}
+@media(max-width:720px){nav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 14px}.season-controls{grid-column:1/-1;grid-row:2}.season-controls button{padding:7px 10px;min-height:36px}.hero{padding-top:146px}.nav-cta{padding:8px 12px}.hd-season-banner{padding:14px 15px;gap:9px}}
+@media(max-width:420px){.hd-season-banner{flex-direction:column;align-items:flex-start}.hd-season-art{width:100%;max-width:250px;align-self:center}.hd-season-copy>span:last-child{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#season-snow span{animation:none;top:var(--still)}.fade-up{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+<script>(function(){var p=Date.now()<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet',k=p;try{var v=JSON.parse(localStorage.getItem('ngocuthsgh-page.festive.choice.2027')||'null');if(v&&v.period===p)k=v.value;}catch(e){}if(k==='noel'||k==='tet')document.documentElement.dataset.season=k;})();</script>
 </head>
 <body>
 
@@ -189,10 +229,37 @@
     </div>
   </div>
   <a href="tel:0939024202" class="nav-cta">📞 Gọi ngay</a>
+<div class="season-controls" role="group" aria-label="Giao diện lễ hội"><button type="button" data-season="noel" aria-pressed="false">🎄 Noel</button><button type="button" data-season="tet" aria-pressed="false">🧧 Tết 2027</button><button type="button" id="season-auto" aria-pressed="false">Tự động</button><button type="button" id="season-reset" hidden aria-label="Trở về giao diện gốc" title="Trở về giao diện gốc">×</button></div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
+<div id="season-snow" hidden aria-hidden="true"></div>
+    <div class="hd-season-banner" id="hd-noel-banner" hidden>
+      <div class="hd-season-copy"><span class="hd-season-kicker">MERRY CHRISTMAS</span><strong>Giáng sinh an lành</strong><span>Ngọc Út chúc quý khách một mùa Giáng sinh ấm áp, an lành bên gia đình.</span></div>
+      <svg class="hd-season-art" viewBox="0 0 410 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="hd-tree" x2="0" y2="1"><stop stop-color="#41b87a"/><stop offset="1" stop-color="#0a6748"/></linearGradient><linearGradient id="hd-santa" x2="1" y2="1"><stop stop-color="#f35c60"/><stop offset="1" stop-color="#b51e35"/></linearGradient></defs>
+        <path d="M4 140Q80 119 155 137T300 133T406 136V155H4Z" fill="#eaf7ff" opacity=".96"/>
+        <g fill="#fff" opacity=".8"><circle cx="35" cy="30" r="2"/><circle cx="187" cy="20" r="3"/><circle cx="300" cy="13" r="2"/><circle cx="381" cy="38" r="3"/><circle cx="220" cy="67" r="2"/><path d="M59 15v14m-7-7h14M357 8v16m-8-8h16M191 90v12m-6-6h12" stroke="#fff" stroke-width="2"/></g>
+        <g transform="translate(12 2)"><rect x="90" y="117" width="16" height="28" rx="4" fill="#985c35"/><path d="M98 15 54 68h18l-38 43h24l-35 28h150l-35-28h24l-38-43h18Z" fill="url(#hd-tree)" stroke="#65c98e" stroke-width="1.5"/><path d="M65 73Q94 91 135 75M48 112q54 24 99-1" fill="none" stroke="#f3ce78" stroke-width="3.5" stroke-linecap="round"/><path d="m98 2 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#ffda79"/><g fill="#ed626d"><circle cx="78" cy="57" r="5"/><circle cx="123" cy="93" r="5"/><circle cx="70" cy="119" r="5"/></g><g fill="#fff4cb"><circle cx="114" cy="54" r="4"/><circle cx="83" cy="94" r="5"/><circle cx="133" cy="124" r="4"/></g></g>
+        <g transform="translate(227 10)"><path d="M28 141v-19h24v19m27 0v-19h24v19" fill="#243043" stroke="#243043" stroke-width="8" stroke-linecap="round"/><path d="M19 111Q8 66 64 68q54 0 47 43l-8 16H27Z" fill="url(#hd-santa)"/><path d="M24 111h82" stroke="#29303c" stroke-width="12"/><rect x="58" y="105" width="17" height="13" rx="2" fill="#f6d47c"/><rect x="63" y="109" width="7" height="5" fill="#29303c"/><path d="M24 83 8 105M104 82l20-21" stroke="#d92e43" stroke-width="19" stroke-linecap="round"/><path d="M7 105l-5 6M123 60l5-9" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="64" cy="48" r="31" fill="#ffceaf"/><path d="M33 47Q29 81 64 91q35-10 31-44-9 11-17 7-8 11-14 8-10-10-16-8-7 2-15-7" fill="#fff"/><circle cx="53" cy="45" r="3" fill="#30333f"/><circle cx="76" cy="45" r="3" fill="#30333f"/><circle cx="65" cy="53" r="5" fill="#ee9b88"/><path d="M58 67q7 7 14 0" fill="none" stroke="#c64a50" stroke-width="2" stroke-linecap="round"/><path d="M32 34Q34 3 66 4q30 0 40 24L84 20 94 36Z" fill="url(#hd-santa)"/><rect x="29" y="29" width="68" height="13" rx="6.5" fill="#fff"/><circle cx="105" cy="28" r="9" fill="#fff"/></g>
+        <g transform="translate(154 110)"><rect width="40" height="36" rx="3" fill="#c92d4a"/><path d="M20 0v36M0 12h40" stroke="#ffd67d" stroke-width="6"/><path d="M20 0q-22-20-14-3 7 5 14 3q22-20 14-3-7 5-14 3" fill="none" stroke="#ffd67d" stroke-width="3"/></g><g transform="translate(359 117)"><rect width="34" height="30" rx="3" fill="#eac06b"/><path d="M17 0v30M0 10h34" stroke="#b92c45" stroke-width="5"/></g>
+      </svg>
+    </div>
+    <div class="hd-season-banner" id="hd-tet-banner" hidden>
+      <div class="hd-season-copy"><span class="hd-season-kicker">XUÂN ĐINH MÙI · 2027</span><strong>Chúc mừng năm mới!</strong><span>Ngọc Út kính chúc quý khách năm mới an khang, thịnh vượng, vạn sự như ý.</span></div>
+      <svg class="hd-season-art" viewBox="0 0 410 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><radialGradient id="hd-lantern"><stop stop-color="#ffb64a"/><stop offset="1" stop-color="#ca2439"/></radialGradient><g id="hd-mai"><g fill="#ffd96a"><ellipse cy="-8" rx="6" ry="9"/><ellipse cy="-8" rx="6" ry="9" transform="rotate(72)"/><ellipse cy="-8" rx="6" ry="9" transform="rotate(144)"/><ellipse cy="-8" rx="6" ry="9" transform="rotate(216)"/><ellipse cy="-8" rx="6" ry="9" transform="rotate(288)"/></g><circle r="4" fill="#dc7832"/></g></defs>
+        <g stroke="#e5a45f" stroke-width="4" fill="none" stroke-linecap="round"><path d="M4 12q71 11 143 96M22 18 30 78M55 34l58-13M92 66l-5 53M410 5q-86 14-138 85M372 24l-4 49M340 41l-58-21"/></g>
+        <g><use href="#hd-mai" x="28" y="70"/><use href="#hd-mai" x="58" y="35"/><use href="#hd-mai" x="113" y="20"/><use href="#hd-mai" x="92" y="112"/><use href="#hd-mai" x="142" y="102"/><use href="#hd-mai" x="370" y="70"/><use href="#hd-mai" x="339" y="39"/><use href="#hd-mai" x="282" y="20"/><use href="#hd-mai" x="277" y="85"/></g>
+        <g transform="translate(161 0)"><path d="M23 0v24" stroke="#f8d585" stroke-width="2"/><ellipse cx="23" cy="54" rx="31" ry="27" fill="url(#hd-lantern)" stroke="#ffcf75" stroke-width="2"/><ellipse cx="23" cy="54" rx="15" ry="27" fill="none" stroke="#ffd388" stroke-width="1.5"/><path d="M23 28v52M8 24h30M8 83h30M23 84v24m-5-17v16m10-16v16" stroke="#f9d077" stroke-width="3" stroke-linecap="round"/></g>
+        <g transform="translate(230 17) scale(.8)"><path d="M23 0v24" stroke="#f8d585" stroke-width="2"/><ellipse cx="23" cy="54" rx="31" ry="27" fill="url(#hd-lantern)" stroke="#ffcf75" stroke-width="2"/><ellipse cx="23" cy="54" rx="15" ry="27" fill="none" stroke="#ffd388" stroke-width="1.5"/><path d="M23 28v52M8 24h30M8 83h30M23 84v24m-5-17v16m10-16v16" stroke="#f9d077" stroke-width="3" stroke-linecap="round"/></g>
+        <g transform="translate(54 102) rotate(-12)"><rect width="48" height="56" rx="5" fill="#d82f42" stroke="#ffd679" stroke-width="2"/><path d="M1 1 24 20 47 1" fill="none" stroke="#ffd679" stroke-width="2"/><circle cx="24" cy="33" r="10" fill="#ffd679"/><path d="M24 27v12m-6-6h12" stroke="#d82f42" stroke-width="2"/></g>
+        <g transform="translate(326 104) rotate(13)"><rect width="45" height="52" rx="5" fill="#d82f42" stroke="#ffd679" stroke-width="2"/><path d="M1 1 22 19 44 1" fill="none" stroke="#ffd679" stroke-width="2"/><circle cx="22" cy="33" r="9" fill="#ffd679"/><path d="M22 27v12m-6-6h12" stroke="#d82f42" stroke-width="2"/></g>
+        <g fill="#ffd679" opacity=".9"><path d="m124 25 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path d="m307 91 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><circle cx="15" cy="118" r="3"/><circle cx="399" cy="91" r="3"/><circle cx="145" cy="135" r="3"/></g>
+        <text x="213" y="146" font-family="system-ui,sans-serif" font-size="41" font-weight="800" text-anchor="middle" fill="#ffdc85">2027</text>
+      </svg>
+    </div>
   <div class="hero-tag">🦐 Hàng nhà làm · Chuẩn vị miền Tây</div>
   <h1 class="hero-title">
     <span class="brand">Ngọc Út</span><br>
@@ -381,7 +448,7 @@
     🔵 Facebook: Ngọc Út – hải sản Gành Hào
   </div>
   <hr class="footer-divider">
-  <div class="footer-copy">© 2026 Ngọc Út Hải Sản Gành Hào · Thiết kế bởi Hải Đăng</div>
+  <div class="footer-copy">© 2026 Ngọc Út Hải Sản Gành Hào · Powered By Hải Đăng</div>
 </footer>
 
 <!-- FLOATING CTA -->
@@ -404,6 +471,22 @@
     floatBtn.style.pointerEvents = entries[0].isIntersecting ? 'none' : 'auto';
   }, { threshold: 0.3 });
   ctaObs.observe(ctaSection);
+</script>
+<script id="ngocut-season-js">
+(function(){
+'use strict';
+const root=document.documentElement, key='ngocuthsgh-page.festive.choice.2027', hero=document.querySelector('.hero'), snow=document.getElementById('season-snow'), noel=document.getElementById('hd-noel-banner'), tet=document.getElementById('hd-tet-banner'), auto=document.getElementById('season-auto'), reset=document.getElementById('season-reset'), buttons=[...document.querySelectorAll('.season-controls [data-season]')], meta=document.querySelector('meta[name="theme-color"]');
+const period=(now=Date.now())=>now<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';
+let choice='auto', last=period();
+function read(){try{const v=JSON.parse(localStorage.getItem(key)||'null');return v&&v.period===period()&&['noel','tet','original'].includes(v.value)?v.value:'auto'}catch(e){return 'auto'}}
+function save(v){choice=v;try{if(v==='auto')localStorage.removeItem(key);else localStorage.setItem(key,JSON.stringify({period:period(),value:v}))}catch(e){}}
+function resize(){snow.style.setProperty('--fall',(hero.offsetHeight+30)+'px')}
+function flakes(){if(snow.childElementCount)return;const f=document.createDocumentFragment();for(let i=0;i<(innerWidth<760?24:42);i++){const n=document.createElement('span');for(const [k,v] of Object.entries({'--x':((i*37+11)%100)+'%','--size':(2+i%4)+'px','--duration':(8+i%9)+'s','--delay':(-((i*2.7)%16))+'s','--drift':((i%2?-1:1)*(12+i%7*8))+'px','--still':((i*23+9)%100)+'%'}))n.style.setProperty(k,v);f.appendChild(n)}snow.appendChild(f)}
+function apply(){const k=choice==='auto'?period():choice;if(k==='noel'||k==='tet')root.dataset.season=k;else delete root.dataset.season;noel.hidden=k!=='noel';tet.hidden=k!=='tet';snow.hidden=k!=='noel';reset.hidden=k==='original';buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.season===k)));auto.setAttribute('aria-pressed',String(choice==='auto'));meta.content=k==='noel'?'#124735':k==='tet'?'#a12b39':'#fdf6ec';if(k==='noel'){flakes();resize()}else snow.replaceChildren()}
+buttons.forEach(b=>b.addEventListener('click',()=>{save(root.dataset.season===b.dataset.season?'original':b.dataset.season);apply()}));auto.addEventListener('click',()=>{save('auto');apply()});reset.addEventListener('click',()=>{save('original');apply();buttons[0].focus()});
+function check(){const p=period();if(last!==p){last=p;choice=read();apply()}}
+choice=read();apply();setInterval(check,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});if('ResizeObserver' in window)new ResizeObserver(resize).observe(hero);else addEventListener('resize',resize,{passive:true});
+})();
 </script>
 </body>
 </html>
